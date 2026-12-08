@@ -5,7 +5,7 @@ export class ProductMovementController {
 
     async findAllMovements(req, res) {
         try {
-            const movements = await this.productMovementService.findAllMovements();
+            const movements = await this.productMovementService.findAllMovements(req.user.id);
             return res.status(200).json(movements);
             
         } catch (error) {
